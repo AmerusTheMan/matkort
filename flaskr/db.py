@@ -13,14 +13,14 @@ db = SQLAlchemy(model_class=Base)
 places_tags = db.Table(
   "places_tags",
   db.Model.metadata,
-  Column("place_id", db.ForeignKey("places.place_id", ondelete="CASCADE")),
-  Column("tag_id", db.ForeignKey("tags.tag_id", ondelete="CASCADE"))
+  Column("place_id", db.ForeignKey("places.id", ondelete="CASCADE")),
+  Column("tag_id", db.ForeignKey("tags.id", ondelete="CASCADE"))
 )
 
 class Place(db.Model):
   __tablename__ = "places"
-  place_id: Mapped[int] = mapped_column(primary_key=True)
-  place_name: Mapped[str] = mapped_column(unique=True, nullable=False)
+  id: Mapped[int] = mapped_column(primary_key=True)
+  name: Mapped[str] = mapped_column(unique=True, nullable=False)
   address: Mapped[str] = mapped_column(nullable=False)
   map_link: Mapped[str] = mapped_column(nullable=False)
   travel_time_min: Mapped[int] = mapped_column(nullable=False)
@@ -37,8 +37,8 @@ class Place(db.Model):
 
 class Tag(db.Model):
   __tablename__ = "tags"
-  tag_id: Mapped[int] = mapped_column(primary_key=True)
-  tag_name: Mapped[str] = mapped_column(nullable=False)
+  id: Mapped[int] = mapped_column(primary_key=True)
+  name: Mapped[str] = mapped_column(nullable=False)
 
   places: Mapped[list['Place']] = relationship(
     secondary=places_tags,
@@ -51,7 +51,7 @@ class Tag(db.Model):
 
 class User(db.Model):
   __tablename__ = "users"
-  user_id: Mapped[int] = mapped_column(primary_key=True)
+  id: Mapped[int] = mapped_column(primary_key=True)
   username: Mapped[str] = mapped_column(unique=True, nullable=False)
   pass_salt: Mapped[bytes] = mapped_column(nullable=False)
   pass_hash_sha256: Mapped[str] = mapped_column(nullable=False)

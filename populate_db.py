@@ -30,11 +30,11 @@ def dict_factory(cursor, row):
         d[col[0]] = row[idx]
     return d
 
+#fetch old data
 conn = sqlite3.connect("sqlite.db")
 cursor = conn.cursor()
 cursor.row_factory = dict_factory
 
-#fetch old data
 places = cursor.execute("SELECT * FROM places ORDER BY id").fetchall()
 conn.close()
 
@@ -45,13 +45,13 @@ cursor = conn.cursor()
 cursor.row_factory = dict_factory
 
 #delete all data
-cursor.execute("DELETE FROM places")
+""" cursor.execute("DELETE FROM places")
 cursor.execute("DELETE FROM tags")
-cursor.execute("DELETE FROM users")
+cursor.execute("DELETE FROM users") """
 
 # add tags
 cursor.executemany(
-    "INSERT INTO tags (tag_name) VALUES (?)",
+    "INSERT INTO tags (name) VALUES (?)",
     [(tag,) for tag in tags]
 )
 
@@ -62,15 +62,15 @@ for place in places:
     id = place["id"]
     name = place["name"]
     address = place["address"]
-    map = place["maps"]
+    map_link = place["maps"]
     travel_time_min = place["travel_time_min"]
     extra_info = place["extra_info"]
 
     cursor.execute("""
-        INSERT INTO places (place_name, address, map_link, travel_time_min, extra_info)
+        INSERT INTO places (name, address, map_link, travel_time_min, extra_info)
         VALUES (?, ?, ?, ?, ?)
     """,
-        (name, address, map, travel_time_min, extra_info)
+        (name, address, map_link, travel_time_min, extra_info)
     )
 
     #add tagging for place
@@ -79,14 +79,14 @@ for place in places:
         if tag == "king": continue
 
         tag_id = cursor.execute(f"""
-            SELECT tag_id FROM tags WHERE tag_name='{tag}'
-        """).fetchone()["tag_id"]
+            SELECT id FROM tags WHERE name='{tag}'
+        """).fetchone()["id"]
 
 
         cursor.execute("""
             INSERT INTO places_tags (place_id, tag_id)
             VALUES (?, ?)
-        """, (place["id"], tag_id))
+        """, (place["id"], id))
 
 conn.commit()
 conn.close()

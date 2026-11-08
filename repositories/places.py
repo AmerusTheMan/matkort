@@ -16,7 +16,7 @@ def add(name: str, address: str, map_link: str, travel_time_min: int, extra_info
 
     #create place object
     place = Place(
-        place_name = name,
+        name = name,
         address = address,
         map_link = map_link,
         travel_time_min = travel_time_min,
@@ -28,8 +28,6 @@ def add(name: str, address: str, map_link: str, travel_time_min: int, extra_info
 
 
 def delete(place: int) -> None:
-    # if user is int: get user object for coresponding id
-    #if isinstance(place, int):
     place = by_id(place)
     
     db.session.delete(place)
@@ -41,14 +39,14 @@ def by_id(id: int) -> Place:
 
 
 def by_name(place_name: str) -> Place:
-    command = db.select(Place).where(Place.place_name == place_name)
+    command = db.select(Place).where(Place.name == place_name)
     place = db.session.scalars(command).one_or_none()
     
     return place
 
 
 def by_name_search(query: str) -> list[Place]:
-    command = db.select(Place).where(Place.place_name.like(f"%{query}%"))
+    command = db.select(Place).where(Place.name.like(f"%{query}%"))
     places = db.session.scalars(command).all()
 
     return places
@@ -56,7 +54,7 @@ def by_name_search(query: str) -> list[Place]:
 def by_tags(*tag_ids: list[int]):
     command = db.select(Place).where(
         *[
-            Place.tags.any(Tag.tag_id == tag_id)
+            Place.tags.any(Tag.id == tag_id)
             for tag_id in tag_ids
         ]
     )
@@ -64,6 +62,14 @@ def by_tags(*tag_ids: list[int]):
     places = db.session.scalars(command).all()
 
     return places
+
+def all():
+    places = db.session.scalars(
+        db.select(Place)
+    ).all()
+
+    return places
+
 
 def commit_changes():
     db.session.commit()

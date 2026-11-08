@@ -2,7 +2,7 @@ from flaskr.db import db, Tag
 
 
 def add(name: str) -> None:
-    tag = Tag(tag_name = name)
+    tag = Tag(name = name)
     db.session.add(tag)
 
 
@@ -18,12 +18,12 @@ def by_id(id: int) -> Tag:
 
 
 def by_name(tag_name: str) -> Tag:
-    command = db.select(Tag).where(Tag.tag_name == tag_name)
+    command = db.select(Tag).where(Tag.name == tag_name)
     tag = db.execute(command).scalar_one_or_none()
     return tag
 
 def by_name_search(query: str) -> list[Tag]:
-    command = db.select(Tag).where(Tag.tag_name.like(f"%{query}%"))
+    command = db.select(Tag).where(Tag.name.like(f"%{query}%"))
     tags = db.session.execute(command).scalars().all()
     return tags
 
