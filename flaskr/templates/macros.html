@@ -13,5 +13,5 @@ requires 'tag_search.js' to work
 
 
 {% macro handle_newline(raw_text) %}
-    raw_text.replace("\n" <br>| safe)
+    {{ raw_text.replace("\n", "<br>") | safe }}
 {% endmacro %}
