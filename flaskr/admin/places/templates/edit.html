@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block header %}{{ super() }}<h1>{% block title %} Edit place {% endblock %}</h1>{% endblock %}
+
+
+{% block main %}
+<h2>Place ID: {{place.id}}</h2>
+<form action="update" method="post">
+
+    <label for="name"><h3>Name</h3></label>
+    <input type="text" name="name" value="{{place.name}}" class="input-field">
+
+    <label for="address"><h3>Address</h3></label>
+    <input type="text" name="address" value="{{place.address}}" class="input-field">
+
+    <label for="map_link"><h3>Map link</h3></label>
+    <input type="url" name="map_link" value="{{place.map_link}}" class="input-field">
+
+    <label for="travel_time_min"><h3>Travel time (min)</h3></label>
+    <input type="number" name="travel_time_min" value="{{place.travel_time_min}}" class="input-field">
+
+    <label for="extra_info"><h3>Extra info</h3></label>
+    <textarea name="extra_info">{{place.extra_info}}</textarea>
+
+    <h3>Tags</h3>
+    <div class="input-field">
+        <span>some text</span>
+        <span>some more</span>
+    </div>
+
+
+    <input type="submit" value="Update">
+</form>
+
+{% endblock %}

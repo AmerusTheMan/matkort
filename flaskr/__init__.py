@@ -1,8 +1,8 @@
 from flask import Flask
 from .db import db
 from .app_secrets import flask_session_key
-from .admin import admin
-from .main.routes import main
+from .admin import admin_bp
+from .main.routes import main_bp
 
 
 def create_app():
@@ -15,8 +15,8 @@ def create_app():
     # Create databse if it does not already exist.
     with app.app_context():
         db.create_all()
-        app.register_blueprint(admin)
-        app.register_blueprint(main)
+        app.register_blueprint(admin_bp)
+        app.register_blueprint(main_bp)
         
 
 

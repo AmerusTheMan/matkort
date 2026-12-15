@@ -3,16 +3,13 @@ from sqlalchemy import Select
 
 
 
-def add(name: str, address: str, map_link: str, travel_time_min: int, extra_info: str, tag_ids: list[int]) -> None:
+def add(name: str, address: str, map_link: str, travel_time_min: int, extra_info: str, tag_ids: list[int]) -> Place:
 
     # replace tag-id for coresponding tag
     tags = db.session.scalars(
-        db.select(Tag).where(Tag.tag_id.in_(tag_ids))
+        db.select(Tag).where(Tag.id.in_(tag_ids))
     ).all()
 
-    # all tag_ids must exist in database
-    if len(tags) != len(set(tag_ids)):
-        raise ValueError("One or more tag IDs do not exist.")
 
     #create place object
     place = Place(
@@ -25,6 +22,10 @@ def add(name: str, address: str, map_link: str, travel_time_min: int, extra_info
     )
 
     db.session.add(place)
+
+    db.session.commit()
+
+    return place
 
 
 def delete(place: int) -> None:

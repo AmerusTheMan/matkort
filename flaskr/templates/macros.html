@@ -1,0 +1,17 @@
+{# 
+macro for searching for tags 
+requires 'tag_search.js' to work
+#}
+{% macro tag_search() %}
+    <div id="selected-tags">
+
+    </div>
+    <input type="search" id="tag-search" class="input-field">
+    <ul id="tag-search-results" class="search-results">
+    </ul>
+{% endmacro %}
+
+
+{% macro handle_newline(raw_text) %}
+    raw_text.replace("\n" <br>| safe)
+{% endmacro %}

@@ -5,7 +5,10 @@
     --highlight-color: #ffffff;
     --link_color: #20ec20;
     --link-highlight-colour: #83ff83;
+    --danger-color: #ff0000;
+    --danger-highlight-color: #f34545;
     --default-font-family: "Roboto Mono", monospace;
+    --default-rounding: 0.25rem;
 }
 
 body{
@@ -32,7 +35,6 @@ header{
 aside{
     grid-area: as;
     padding: var(--edge-padding);
-
 }
 
 main{
@@ -55,7 +57,10 @@ h1, h2, h3, h4, h5, h6 {
 
 a,
 form input[type="submit"]{
+
+    
     color: var(--link_color);
+    
     font-size: large;
     background: none;
     border-style: none;
@@ -64,11 +69,15 @@ form input[type="submit"]{
     padding: 0;
     cursor: pointer;
 }
+
 a:hover,
 form input[type="submit"]:hover{
     color: var(--link-highlight-colour);
 }
 
+form input[type="submit"].danger{
+    color: var(--danger-color);
+}
 
 strong{
     color: var(--highlight-color);
@@ -100,15 +109,19 @@ textarea{
     font-size: 1rem;
     width: min(75vw, 20rem);
     
-    border-radius: 1rem;
+    border-radius: var(--default-rounding);
     border-style: solid;
     
     border-color: var(--text-color);
     color: var(--text-color);
     
-    resize: none;
+    resize: vertical;
 }
 
+
+.danger{
+    color: var(--danger-color);
+}
 
 .input-field{
     filter: brightness(150%);
@@ -116,10 +129,21 @@ textarea{
     font-size: 1rem;
     height: 2rem;
     width: min(75vw, 20rem);
-    border-radius: 1rem;
+    border-radius: var(--default-rounding);
     border-style: solid;
     border-color: var(--text-color);
     color: var(--text-color);
+}
+
+.data-row{
+    display: flex;
+    justify-content: baseline;
+    gap: 10px;
+    margin-top: 1rem;
+    padding: var(--edge-padding);
+    border-radius: var(--default-rounding);
+    border-style: solid;
+
 }
 
 

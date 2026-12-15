@@ -1,8 +1,22 @@
 {% extends "layout.html" %}
+{% from "macros.html" import handle_newline with context %}
 
-{% block header %}{{ super() }}<h1>{% block title %} Place id:  {% endblock %}</h1>{% endblock %}
+{% block header %}{{ super() }}<h1>{% block title %} Place id: {{ place.id }}{% endblock %}</h1>{% endblock %}
 
 
 {% block main %}
+<h3>Name</h3>
+<p>{{ place.name }}</p>
 
+<h3>Address</h3>
+<p>{{ place.address}}</p>
+
+<h3>Map link</h3>
+<p>{{ place.map_link}}</p>
+
+<h3>Travel time</h3>
+<p>{{ place.travel_time_min }}</p>
+
+<h3>Extra info</h3>
+<p>{{ handle_newline(place.extra_info) }}</p>
 {% endblock %}

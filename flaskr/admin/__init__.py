@@ -1,10 +1,10 @@
-from .places.routes import places
-from .tags.routes import tags
-from .users.routes import users
+from .places import places_bp
+from .tags import tags_bp
+from .users import users_bp
 from flask import Blueprint
 
-admin = Blueprint("admin", __name__, url_prefix="/admin")
+admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
 
-admin.register_blueprint(places)
-admin.register_blueprint(tags)
-admin.register_blueprint(users)
+admin_bp.register_blueprint(places_bp)
+admin_bp.register_blueprint(tags_bp)
+admin_bp.register_blueprint(users_bp)

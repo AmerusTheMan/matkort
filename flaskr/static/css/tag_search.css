@@ -1,0 +1,42 @@
+:root{
+    --default-brick-spacing: 2px;
+}
+
+#selected-tags {
+    display: flex;
+    
+    flex-wrap: wrap;
+}
+
+.tag-brick{
+    border-style: solid;
+    border-radius: var(--default-rounding);
+    border-color: var(--highlight-color);
+    border-width: var(--default-brick-spacing);
+    margin: var(--default-brick-spacing);
+    padding: var(--default-brick-spacing);
+    cursor: pointer;
+    span{
+        pointer-events: none;
+    }
+}   
+
+
+.search-results{
+    background-color: var(--bg-color);
+    filter: brightness(150%);
+    width: min(75vw, 20rem);
+    list-style: none;
+    padding-left: 0;
+    position: absolute;
+
+    border-style: solid;
+    border-color: var(--text-color);
+    cursor: pointer;
+}
+
+.search-result:hover{
+    backdrop-filter: brightness(150%);
+    filter: brightness(150%);
+    width: 100%;
+}
