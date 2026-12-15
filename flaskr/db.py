@@ -32,7 +32,7 @@ class Place(db.Model):
   )
 
   def __repr__(self):
-    return (self.place_name)
+    return (self.name)
 
 
 class Tag(db.Model):
@@ -46,7 +46,7 @@ class Tag(db.Model):
   )
 
   def __repr__(self):
-    return self.tag_name
+    return self.name
 
 
 class User(db.Model):
