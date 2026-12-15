@@ -42,7 +42,7 @@ def create():
     return render_template("create.html")
 
 
-@places_bp.route("<int:id>/show", methods=["GET"])
+@places_bp.route("<int:id>", methods=["GET"])
 def show(id):
     return render_template("show.html", place=places.by_id(id))
 
