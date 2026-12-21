@@ -29,7 +29,7 @@
     filter: brightness(150%);
     width: min(75vw, 20rem);
     max-height: 10rem;
-    overflow: scroll;
+    overflow-y: scroll;
     list-style: none;
     padding-left: 0;
     position: absolute;

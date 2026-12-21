@@ -1,7 +1,11 @@
-async function setupSearch(){
-    usedTags = JSON.parse(
-        document.querySelector("#used-tags").textContent
-    )
+function setupSearch(){
+    try{
+        usedTags = JSON.parse(
+            document.querySelector("#used-tags").textContent
+        )
+    }catch (TypeError){
+        usedTags = []
+    }
 
     fetch("/api/tags/all")
         .then(response => response.json())
