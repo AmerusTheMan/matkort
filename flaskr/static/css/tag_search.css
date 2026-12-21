@@ -1,10 +1,11 @@
 :root{
-    --default-brick-spacing: 2px;
+    --default-brick-spacing: 4px;
+    --default-brick-border: 2px;
 }
 
 #selected-tags {
     display: flex;
-    
+    width: 100%;
     flex-wrap: wrap;
 }
 
@@ -12,8 +13,9 @@
     border-style: solid;
     border-radius: var(--default-rounding);
     border-color: var(--highlight-color);
-    border-width: var(--default-brick-spacing);
-    margin: var(--default-brick-spacing);
+    border-width: var(--default-brick-border);
+    margin-right: var(--default-brick-spacing);
+    margin-bottom: var(--default-brick-spacing);
     padding: var(--default-brick-spacing);
     cursor: pointer;
     span{
@@ -26,6 +28,8 @@
     background-color: var(--bg-color);
     filter: brightness(150%);
     width: min(75vw, 20rem);
+    max-height: 10rem;
+    overflow: scroll;
     list-style: none;
     padding-left: 0;
     position: absolute;
