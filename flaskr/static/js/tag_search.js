@@ -1,36 +1,28 @@
+function setupSearch(){
+    try{
+        usedTags = JSON.parse(
+            document.querySelector("#used-tags").textContent
+        )
+    }catch (TypeError){
+        usedTags = []
+    }
 
-allTags = [
-    {
-        name: "wow1",
-        id: 1
-    },
-    {
-        name: "wow2",
-        id: 2
-    },
-    {
-        name: "wow3",
-        id: 3
-    },
-    {
-        name: "wow4",
-        id: 4
-    },
-    {
-        name: "wow5",
-        id: 5
-    },
-    {
-        name: "wow6",
-        id: 6
-    },
-    {
-        name: "wow7",
-        id: 7
-    },
-]
+    fetch("/api/tags/all")
+        .then(response => response.json())
+        .then(data => {
+            allTags = data
+        })
 
-usedTags = []
+    resultList = document.getElementById("tag-search-results")
+    searchBar = document.getElementById("tag-search")
+    tagsDiv = document.getElementById("selected-tags")
+    
+    searchBar.addEventListener("focus", renderOnSearch)
+    searchBar.addEventListener("blur", hideSearchRender)
+    searchBar.addEventListener("keyup", renderOnSearch)
+    hideSearchRender()
+    renderUsedTags()
+}
 
 function createTagDiv(tag){
     tagDiv = document.createElement("div")
@@ -59,18 +51,6 @@ function searchTags(query){
     })
 
     return tags
-}
-
-
-function setupSearch(){
-    resultList = document.getElementById("tag-search-results")
-    searchBar = document.getElementById("tag-search")
-    tagsDiv = document.getElementById("selected-tags")
-    
-    searchBar.addEventListener("focus", renderOnSearch)
-    searchBar.addEventListener("blur", hideSearchRender)
-    searchBar.addEventListener("keyup", renderOnSearch)
-    hideSearchRender()
 }
 
 
@@ -131,3 +111,5 @@ function renderOnSearch(){
 
 setupSearch()
 
+
+ 

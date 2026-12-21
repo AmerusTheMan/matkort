@@ -1,10 +1,23 @@
 {% extends "layout.html" %}
+{% from "macros.html" import tag_search with context %}
+
+{% block head %}
+{{ super() }} 
+<link rel="stylesheet" href="{{ url_for("static", filename="css/tag_search.css") }}">
+{% endblock %}
 
 {% block header %}{{ super() }}<h1>{% block title %} Edit place {% endblock %}</h1>{% endblock %}
 
 
 {% block main %}
 <h2>Place ID: {{place.id}}</h2>
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+    {% for message in messages %}
+    <div class="danger">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+{% endwith %}
 <form action="update" method="post">
 
     <label for="name"><h3>Name</h3></label>
@@ -22,14 +35,24 @@
     <label for="extra_info"><h3>Extra info</h3></label>
     <textarea name="extra_info">{{place.extra_info}}</textarea>
 
-    <h3>Tags</h3>
-    <div class="input-field">
-        <span>some text</span>
-        <span>some more</span>
-    </div>
+    <h3>Select tags</h3>
+    {{ tag_search() }}
 
-
+    <br>
     <input type="submit" value="Update">
 </form>
+{% endblock %}
 
+{% block scripts %}
+<script id="used-tags" type="text/javascript">
+    [
+        {% for tag in place.tags %}
+        {
+            "id": {{tag.id}},
+            "name": "{{tag.name}}"
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ]
+</script>
+<script src="{{ url_for("static", filename="js/tag_search.js") }}"></script>
 {% endblock %}

@@ -3,6 +3,7 @@ from .db import db
 from .app_secrets import flask_session_key
 from .admin import admin_bp
 from .main.routes import main_bp
+from .api import api_bp
 
 
 def create_app():
@@ -17,6 +18,8 @@ def create_app():
         db.create_all()
         app.register_blueprint(admin_bp)
         app.register_blueprint(main_bp)
+        app.register_blueprint(api_bp)
+
         
 
 

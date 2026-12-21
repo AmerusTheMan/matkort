@@ -1,6 +1,12 @@
 {% extends "layout.html" %}
+{% from "macros.html" import deletion_form with context %}
 
-{% block header %}{{ super() }}<h1>{% block title %} Places {% endblock %}</h1>{% endblock %}
+{% block styles %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for("static", filename="css/data_list.css")}}">
+{% endblock%}
+
+{% block header %}{{ super() }}<h1>{% block title %}Places{% endblock %}</h1>{% endblock %}
 
 
 {% block main %}
@@ -10,9 +16,7 @@
         <strong>{{place.name}}</strong>
         <a href="{{url_for(request.blueprint+".show", id=place.id)}}">show</a>
         <a href="{{url_for(request.blueprint+".edit", id=place.id)}}">edit</a>
-        <form action="{{url_for(request.blueprint+".delete", id=place.id)}}" method="post">
-            <input type="submit", value="Delete" class="danger">
-        </form>
+        {{ deletion_form(id=place.id) }}
     </div>    
     {%endfor%}
 

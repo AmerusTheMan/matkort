@@ -71,9 +71,12 @@ form input[type="submit"]{
 }
 
 a:hover,
-form input[type="submit"]:hover{
-    color: var(--link-highlight-colour);
+.hover-highlight:hover{
+    filter: brightness(400%);
+    filter: contrast(200%);
+    filter: drop-shadow(1px 1px 2px grey);
 }
+
 
 form input[type="submit"].danger{
     color: var(--danger-color);
@@ -135,16 +138,6 @@ textarea{
     color: var(--text-color);
 }
 
-.data-row{
-    display: flex;
-    justify-content: baseline;
-    gap: 10px;
-    margin-top: 1rem;
-    padding: var(--edge-padding);
-    border-radius: var(--default-rounding);
-    border-style: solid;
-
-}
 
 
 /* Desktop css */

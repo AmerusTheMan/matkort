@@ -27,6 +27,23 @@ def add(name: str, address: str, map_link: str, travel_time_min: int, extra_info
 
     return place
 
+def update(place_id: int, name: str, address: str, map_link: str, travel_time_min: int, extra_info: str, tag_ids: list[int]) -> Place:
+    tags = db.session.scalars(
+        db.select(Tag).where(Tag.id.in_(tag_ids))
+    ).all()
+    place = by_id(place_id)
+    
+    #place.name = name,
+    place.address = address
+    place.map_link = map_link
+    place.travel_time_min = travel_time_min
+    place.extra_info = extra_info
+    place.tags = tags
+
+    db.session.commit()
+
+    return place
+
 
 def delete(place: int) -> None:
     place = by_id(place)

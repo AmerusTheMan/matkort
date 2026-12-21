@@ -1,6 +1,6 @@
 {# 
 macro for searching for tags 
-requires 'tag_search.js' to work
+requires 'tag_search.js' and tag_search.css to work
 #}
 {% macro tag_search() %}
     <div id="selected-tags">
@@ -13,5 +13,11 @@ requires 'tag_search.js' to work
 
 
 {% macro handle_newline(raw_text) %}
-    raw_text.replace("\n" <br>| safe)
+    {{ raw_text.replace("\n", "<br>") | safe }}
+{% endmacro %}
+
+{% macro deletion_form(id) %}
+<form action="{{url_for(request.blueprint+".delete", id=id)}}" method="post">
+    <input type="submit", value="Delete" class="danger hover-highlight">
+</form>
 {% endmacro %}
