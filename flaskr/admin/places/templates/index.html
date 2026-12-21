@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% from "macros.html" import deletion_form with context %}
 
 {% block styles %}
 {{ super() }}
@@ -15,9 +16,7 @@
         <strong>{{place.name}}</strong>
         <a href="{{url_for(request.blueprint+".show", id=place.id)}}">show</a>
         <a href="{{url_for(request.blueprint+".edit", id=place.id)}}">edit</a>
-        <form action="{{url_for(request.blueprint+".delete", id=place.id)}}" method="post">
-            <input type="submit", value="Delete" class="danger hover-highlight">
-        </form>
+        {{ deletion_form(id=place.id) }}
     </div>    
     {%endfor%}
 
