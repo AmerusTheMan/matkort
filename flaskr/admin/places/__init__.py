@@ -13,7 +13,6 @@ def parse_place_form():
     tags = request.form.getlist("tags", type=int)
 
 
-    if places.by_name(name): flash("Name is already in use")
     if len(name) < 3: flash("Name must be at least 3 characters")
     if type(address) != str: flash("Invalid address")
     if not map_link.startswith("https://"): flash("Map link must begin with 'https://'")
@@ -60,7 +59,12 @@ def edit(id):
 @places_bp.route("/", methods=["POST"])
 def new():
     data = parse_place_form()
-    
+
+    #extra check, can not be used in parse_data as that will stop updates from passing the same name
+    if places.by_name(data["name"]):
+        flash("Name is already in use")
+        data["accepted"] = False
+
     if data["accepted"]:
         created_place = places.add(
             name=data["name"],
@@ -78,7 +82,22 @@ def new():
 
 @places_bp.route("<int:id>/update", methods=["POST"])
 def update(id):
-    return redirect(url_for(request.blueprint+".edit", id=id))
+    data = parse_place_form()
+    
+    if data["accepted"]:
+        updated_place = places.update(
+            place_id=id,
+            name=data["name"],
+            address=data["address"],
+            map_link=data["map_link"],
+            travel_time_min=data["travel_time_min"],
+            extra_info=data["extra_info"],
+            tag_ids=data["tags"]
+        )
+    else:
+        return redirect(url_for(request.blueprint+".edit", id=id))
+
+    return redirect(url_for(request.blueprint+".show", id=updated_place.id))
 
 
 @places_bp.route("<int:id>/delete", methods=["POST"])
