@@ -45,9 +45,10 @@ cursor = conn.cursor()
 cursor.row_factory = dict_factory
 
 #delete all data
-""" cursor.execute("DELETE FROM places")
+cursor.execute("DELETE FROM places")
 cursor.execute("DELETE FROM tags")
-cursor.execute("DELETE FROM users") """
+cursor.execute("DELETE FROM users")
+cursor.execute("DELETE FROM places_tags")
 
 # add tags
 cursor.executemany(
@@ -86,7 +87,7 @@ for place in places:
         cursor.execute("""
             INSERT INTO places_tags (place_id, tag_id)
             VALUES (?, ?)
-        """, (place["id"], id))
+        """, (place["id"], tag_id))
 
 conn.commit()
 conn.close()
