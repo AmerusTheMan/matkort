@@ -6,17 +6,20 @@ places_bp = Blueprint("places", __name__, url_prefix="/places", template_folder=
 def parse_place_form():
 
     name = request.form.get("name", "")
-    address = request.form.get("address", "")
+    address = request.form.get("address")
     map_link = request.form.get("map_link", "")
-    travel_time_min = request.form.get("travel_time_min", "", type=int)
-    extra_info = request.form.get("extra_info", "")
+    travel_time_min = request.form.get("travel_time_min", type=int)
+    extra_info = request.form.get("extra_info")
     tags = request.form.getlist("tags", type=int)
 
 
-    if type(travel_time_min) != int: flash("Travel time must be whole number")
     if len(name) < 3: flash("Name must be at least 3 characters")
+    if type(address) != str: flash("Invalid address")
     if not map_link.startswith("https://"): flash("Map link must begin with 'https://'")
+    if type(extra_info) != str: flash("Invalid extra info")
+    if type(travel_time_min) != int: flash("Travel time must be whole number")
 
+    print(request.form)
 
     return {
         "name": name,
