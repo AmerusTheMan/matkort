@@ -13,13 +13,13 @@ def parse_place_form():
     tags = request.form.getlist("tags", type=int)
 
 
+    if places.by_name(name): flash("Name is already in use")
     if len(name) < 3: flash("Name must be at least 3 characters")
     if type(address) != str: flash("Invalid address")
     if not map_link.startswith("https://"): flash("Map link must begin with 'https://'")
     if type(extra_info) != str: flash("Invalid extra info")
     if type(travel_time_min) != int: flash("Travel time must be whole number")
 
-    print(request.form)
 
     return {
         "name": name,
