@@ -11,6 +11,13 @@
 
 {% block main %}
 <h2>Place ID: {{place.id}}</h2>
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+    {% for message in messages %}
+    <div class="danger">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+{% endwith %}
 <form action="update" method="post">
 
     <label for="name"><h3>Name</h3></label>
