@@ -1,0 +1,9 @@
+
+.data-row{
+    display: flex;
+    gap: 10px;
+    margin-top: 1rem;
+    padding: var(--edge-padding);
+    border-radius: var(--default-rounding);
+    border-style: solid;
+}
