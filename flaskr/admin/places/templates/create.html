@@ -1,44 +1,13 @@
-{% from "macros.html" import tag_search with context %}
+{% from "forms.html" import place_form with context %}
 
 {% extends "layout.html" %}
 
-{% block head %} {{ super() }} <link rel="stylesheet" href="{{ url_for("static", filename="css/tag_search.css")}}">{% endblock %}
 
 {% block header %}{{ super() }}<h1>{% block title %} Create place {% endblock %}</h1>{% endblock %}
 
 
+
 {% block main %}
-{% with messages = get_flashed_messages() %}
-{% if messages %}
-    {% for message in messages %}
-    <div class="danger">{{ message }}</div>
-    {% endfor %}
-{% endif %}
-{% endwith %}
-<form action="{{ url_for(request.blueprint+".new") }}" method="post">
-
-    <label for="name"><h3>Name</h3></label>
-    <input type="text" name="name" class="input-field">
-
-    <label for="address"><h3>Address</h3></label>
-    <input type="text" name="address" class="input-field">
-
-    <label for="map_link"><h3>Map link</h3></label>
-    <input type="url" name="map_link" class="input-field">
-
-    <label for="travel_time_min"><h3>Travel time (min)</h3></label>
-    <input type="number" name="travel_time_min" class="input-field">
-
-    <label for="extra_info"><h3>Extra info</h3></label>
-    <textarea name="extra_info"></textarea>
-    
-    <label ><h3>Select tags</h3></label>
-    {{ tag_search() }}
-
-    <br>
-
-    <input type="submit" value="Create">
-</form>
+{{ place_form(endpoint=url_for(request.blueprint+".create")) }}
 {% endblock %}
 
-{% block scripts %} <script src=" {{ url_for("static", filename="js/tag_search.js" )}}"></script> {% endblock %}

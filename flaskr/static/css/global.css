@@ -18,6 +18,7 @@ body{
 
     font-family: "Roboto Mono", monospace;
     font-style: normal;
+    overflow-x: hidden;
 }
 
 

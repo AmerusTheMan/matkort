@@ -44,6 +44,15 @@ def update(place_id: int, name: str, address: str, map_link: str, travel_time_mi
 
     return place
 
+def empty():
+    return Place(
+        name = "",
+        address = "",
+        map_link = "",
+        travel_time_min = "",
+        extra_info = "",
+        tags = []
+    )
 
 def delete(place: int) -> None:
     place = by_id(place)

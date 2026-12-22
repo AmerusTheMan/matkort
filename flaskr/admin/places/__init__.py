@@ -41,7 +41,7 @@ def index():
 
 @places_bp.route("/create", methods=["GET"])
 def create():
-    return render_template("create.html")
+    return render_template("create.html", place=places.empty())
 
 
 @places_bp.route("<int:id>", methods=["GET"])
