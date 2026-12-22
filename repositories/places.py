@@ -33,7 +33,7 @@ def update(place_id: int, name: str, address: str, map_link: str, travel_time_mi
     ).all()
     place = by_id(place_id)
     
-    #place.name = name,
+    place.name = name
     place.address = address
     place.map_link = map_link
     place.travel_time_min = travel_time_min

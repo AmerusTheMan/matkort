@@ -39,3 +39,28 @@
     </form>
 
 {% endmacro %}
+
+
+{% macro tag_form(endpoint) %}
+
+
+    {# Message flashing #}
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+        <div class="danger">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <form action="{{ endpoint }}" method="post">
+
+        <label for="name"><h3>Name</h3></label>
+        <input type="text" name="name" class="input-field" value="{{tag.name}}">
+
+        <br>
+
+        <input type="submit" value="Submit">
+    </form>
+
+{% endmacro %}
