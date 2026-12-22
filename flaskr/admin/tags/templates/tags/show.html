@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% from "macros.html" import handle_newline, deletion_form with context %}
+
+
+{% block header %}{{ super() }}<h1>{% block title %} Tag id: {{ tag.id }}{% endblock %}</h1>{% endblock %}
+
+
+{% block main %}
+
+<h3>Name</h3>
+<p>{{ tag.name }}</p>
+
+<a href="{{ url_for(request.blueprint+".edit", id=tag.id) }}">Edit tag</a>
+{{ deletion_form(tag.id) }}
+
+
+{% endblock %}

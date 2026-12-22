@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% from "forms.html" import tag_form with context %}
+
+
+{% block header %}{{ super() }}<h1>{% block title %} Edit tag {% endblock %}</h1>{% endblock %}
+
+
+{# Add required css and js  for tag searching #}
+{% block styles %} 
+    {{ super() }} 
+    <link rel="stylesheet" href="{{ url_for("static", filename="css/tag_search.css")}}"> 
+{% endblock %}
+
+
+{% block main %}
+<h2>Tag ID: {{tag.id}}</h2>
+{{ tag_form(endpoint=url_for(request.blueprint+".update", id=tag.id)) }}
+{% endblock %}
+

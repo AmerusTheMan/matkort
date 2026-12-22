@@ -33,7 +33,7 @@ def update(place_id: int, name: str, address: str, map_link: str, travel_time_mi
     ).all()
     place = by_id(place_id)
     
-    #place.name = name,
+    place.name = name
     place.address = address
     place.map_link = map_link
     place.travel_time_min = travel_time_min
@@ -44,6 +44,15 @@ def update(place_id: int, name: str, address: str, map_link: str, travel_time_mi
 
     return place
 
+def empty():
+    return Place(
+        name = "",
+        address = "",
+        map_link = "",
+        travel_time_min = "",
+        extra_info = "",
+        tags = []
+    )
 
 def delete(place: int) -> None:
     place = by_id(place)

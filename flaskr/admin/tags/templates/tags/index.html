@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% from "macros.html" import deletion_form with context %}
+
+{% block styles %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for("static", filename="css/data_list.css")}}">
+{% endblock%}
+
+{% block header %}{{ super() }}<h1>{% block title %}Tags{% endblock %}</h1>{% endblock %}
+
+
+{% block main %}
+    {% for tag in tags %}
+    <div class="data-row">
+        <strong>{{tag.name}}</strong>
+        <a href="{{url_for(request.blueprint+".show", id=tag.id)}}">show</a>
+        <a href="{{url_for(request.blueprint+".edit", id=tag.id)}}">edit</a>
+        {{ deletion_form(id=tag.id) }}
+    </div>    
+    {%endfor%}
+
+{% endblock %}

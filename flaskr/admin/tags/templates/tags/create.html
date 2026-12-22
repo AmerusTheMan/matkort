@@ -1,0 +1,13 @@
+{% from "forms.html" import tag_form with context %}
+
+{% extends "layout.html" %}
+
+
+{% block header %}{{ super() }}<h1>{% block title %} Create tag {% endblock %}</h1>{% endblock %}
+
+
+
+{% block main %}
+{{ tag_form(endpoint=url_for(request.blueprint+".create")) }}
+{% endblock %}
+

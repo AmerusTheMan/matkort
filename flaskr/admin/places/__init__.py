@@ -36,22 +36,22 @@ def parse_place_form():
 
 @places_bp.route("/", methods=["GET"])
 def index():
-    return render_template("index.html", places=places.all())
+    return render_template("places/index.html", places=places.all())
 
 
 @places_bp.route("/create", methods=["GET"])
 def create():
-    return render_template("create.html")
+    return render_template("places/create.html", place=places.empty())
 
 
 @places_bp.route("<int:id>", methods=["GET"])
 def show(id):
-    return render_template("show.html", place=places.by_id(id))
+    return render_template("places/show.html", place=places.by_id(id))
 
 
 @places_bp.route("<int:id>/edit", methods=["GET"])
 def edit(id):
-    return render_template("edit.html", place=places.by_id(id))
+    return render_template("places/edit.html", place=places.by_id(id))
 
 
 

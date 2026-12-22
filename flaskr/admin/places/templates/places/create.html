@@ -1,0 +1,13 @@
+{% from "forms.html" import place_form with context %}
+
+{% extends "layout.html" %}
+
+
+{% block header %}{{ super() }}<h1>{% block title %} Create place {% endblock %}</h1>{% endblock %}
+
+
+
+{% block main %}
+{{ place_form(endpoint=url_for(request.blueprint+".create")) }}
+{% endblock %}
+
