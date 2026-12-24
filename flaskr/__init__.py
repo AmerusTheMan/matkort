@@ -1,5 +1,6 @@
 from flask import Flask
 from .db import db
+from .bcrypt import bcrypt
 from .app_secrets import flask_session_key
 from .admin import admin_bp
 from .main.routes import main_bp
@@ -12,6 +13,7 @@ def create_app():
     app.secret_key = app_secrets.flask_session_key
     
     db.init_app(app)
+    bcrypt.init_app(app)
 
     # Create databse if it does not already exist.
     with app.app_context():

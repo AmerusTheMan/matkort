@@ -53,8 +53,7 @@ class User(db.Model):
   __tablename__ = "users"
   id: Mapped[int] = mapped_column(primary_key=True)
   username: Mapped[str] = mapped_column(unique=True, nullable=False)
-  pass_salt: Mapped[bytes] = mapped_column(nullable=False)
-  pass_hash_sha256: Mapped[str] = mapped_column(nullable=False)
+  pw_flask_bcrypt: Mapped[str] = mapped_column(nullable=False)
   is_admin: Mapped[bool] = mapped_column(nullable=False)
 
   def __repr__(self):
